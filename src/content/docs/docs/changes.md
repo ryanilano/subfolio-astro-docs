@@ -26,7 +26,7 @@ above are reason enough on their own.
 | | Original (PHP / Kohana) | Port (Astro) |
 |---|---|---|
 | Engine | `Filebrowser.php` / `Subfolio.php` request-time controllers | Build-time content loader (`src/loaders/`) walks the tree once, at build |
-| Hosting | PHP runtime — a server is required | Static files, deployed to Cloudflare Pages |
+| Hosting | PHP runtime — a server is required | Static files, deployed to Cloudflare Pages and to GitHub Pages (the demo these docs link to) |
 | Content conventions | `directory/` naming conventions (embeds, enhancers, hidden items, `-access`) | Same `directory/` naming conventions — unchanged |
 | YAML config | Spyc | `yaml` (npm) |
 

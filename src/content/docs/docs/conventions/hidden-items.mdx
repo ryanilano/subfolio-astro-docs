@@ -1,17 +1,25 @@
 ---
 title: Hidden Items
-description: The -hidden folder and dot-prefix convention for excluding files from listings.
+description: The -hidden folder and dash-prefix convention for excluding files from listings. Dot-prefixed files are never published.
 ---
 
 import { FileTree } from '@astrojs/starlight/components';
 
 A file or folder is hidden from normal directory listings when its name starts with
-`-` (dash) or `.` (dot) — or ends with the configured info (`.info`), feature
+`-` (dash) — or ends with the configured info (`.info`), feature
 (`.ftr`), or shortcut (`.cut`) extension. Hidden items are skipped when building a
 listing, but the loader still reads them explicitly wherever they're needed — for
 [position embeds](/subfolio-astro-docs/docs/conventions/embeds/), features, and
 shortcuts. [Source: `docs/spec/SPEC-conventions.md` §1, `src/loaders/conventions.ts`
 `isHidden()`]
+
+:::note[Dot-prefixed files are never read]
+A name that starts with `.` (dot) is stronger than hidden: the build never reads or
+publishes it, and it is not reachable by URL. That includes enhancer files, so
+`.notes.ftr` or `.related.cut` is ignored without a warning, unlike the PHP engine.
+Rename it with a `-` prefix (`-notes.ftr`) to keep it hidden and working.
+[Source: engine `README.md`, "What never publishes"]
+:::
 
 <FileTree>
 - content/examples/
