@@ -22,6 +22,9 @@ The deployment ADR's first listed consequence: **"cost/ops drop to ~zero."**
   Live at [subfolio-astro.ilano.fyi](https://subfolio-astro.ilano.fyi) with a
   `.pages.dev` fallback domain. The heavy work the PHP server did per-request —
   thumbnails, RSS, listings — happens once in CI, and the host serves files.
+  The same build also deploys to GitHub Pages under `/subfolio-astro/`
+  ([`.github/workflows/pages.yml`](https://github.com/ryanilano/subfolio-astro/blob/main/.github/workflows/pages.yml)),
+  the [demo](https://ryanilano.github.io/subfolio-astro/) these docs link to.
 - **This documentation site → GitHub Pages (free).** Built with the official Astro
   action and deployed as a project site — chosen deliberately to mirror how AREA17
   hosts the original Subfolio's docs.

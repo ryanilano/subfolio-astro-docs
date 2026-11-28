@@ -62,8 +62,9 @@ everything render — no live content needed to get started.
 
 ## Build settings
 
-Every build setting is an environment variable, read when the build runs. All are
-optional; unset values give the bundled demo.
+These build settings are environment variables, read when the build runs. All are
+optional; unset values give the bundled demo. Site-wide options (site name, logo,
+listing defaults) stay in `config/settings.yml`.
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -80,7 +81,9 @@ optional; unset values give the bundled demo.
 `config/settings.yml` also holds two image keys, `strip_location` (default `true`)
 and `strip_all_metadata` (default `false`). By default the build removes GPS and
 other location data from the published copies of your images; your content files
-are never changed. Only `true` or `false` are accepted.
+are never changed. Only `true` or `false` are accepted. An optional
+`site_footer_credit` key in the same file adds a credit line to the footer; it is
+trusted HTML.
 
 ## What never publishes
 

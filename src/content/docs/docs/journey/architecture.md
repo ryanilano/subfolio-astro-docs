@@ -74,5 +74,7 @@ unchanged, and remain the source of truth the loader and tests are checked again
 - **Lenient YAML, on purpose.** The PHP app's bundled Spyc parser tolerated malformed user
   YAML; the port normalizes legacy Spyc quirks (`key:>` → `key: >`) and falls back to `{}`
   on parse failure, so one bad file can't break a build — matching the old behavior.
-- **Hidden still isn't gone.** `-hidden` and dot-prefixed items are excluded from listings
-  but still read explicitly for embeds, features, and shortcuts — same as the PHP engine.
+- **Hidden still isn't gone.** `-hidden` items are excluded from listings but still read
+  explicitly for embeds, features, and shortcuts, as in the PHP engine. Dot-prefixed items
+  differ: since [#35](https://github.com/ryanilano/subfolio-astro/pull/35) they are never
+  read or published (see [Hidden Items](/subfolio-astro-docs/docs/conventions/hidden-items/)).
