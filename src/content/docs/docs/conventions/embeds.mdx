@@ -64,6 +64,52 @@ content root. [Source: `docs/spec/SPEC-conventions.md` §2]
 
 [See it live →](https://ryanilano.github.io/subfolio-astro/01_embedding_text_images/)
 
+## Text rendering
+
+Text embeds and `.txt` detail pages render with the engine named in the
+`SUBFOLIO_TEXT_RENDERING` build variable. The fixture text above says "set your
+preference in your settings"; in this port the variable is the only switch, and the
+`text_rendering` key in `settings.yml` is not read.
+
+| Value | Output |
+|---|---|
+| `markdown` (default) | Markdown with GitHub-flavoured extras; bare URLs become links. |
+| `textile` | Textile 2, through [`textile-js`](https://github.com/borgar/textile-js) 2.1.1, with the PHP engine's typography (dashes, curly quotes, ellipsis). |
+| `none` | Plain text: blank lines make paragraphs, newlines make line breaks, bare URLs become links. |
+
+Original Subfolio defaulted to Textile, so content written for it should be built with:
+
+```sh
+SUBFOLIO_TEXT_RENDERING=textile npm run build
+```
+
+### HTML5 blocks in Textile
+
+Since 1.0.0 ([#44](https://github.com/ryanilano/subfolio-astro/pull/44)), a top-level
+HTML5 block such as `<header>`, `<figure>` or `<section>` is kept as HTML instead of
+being escaped to text:
+
+- **A block that spans several lines** passes through exactly as written. Textile
+  inside it (`*bold*`, links, curly quotes, dashes) is **not** applied, which matches
+  the PHP engine. A one-line block nested inside it is part of that block, so it gets
+  no Textile either.
+- **A block on one line** still gets Textile inside it.
+- A block that can't pass through whole (for example a missing `</p>` or an unclosed
+  `<pre>`) renders escaped, as before. No text is lost.
+
+```html
+<header class="project-header">
+  <hgroup><h1>Title</h1></hgroup>
+
+  <div class="column">Left</div>
+</header>
+```
+
+This block renders as the same HTML. Before 1.0.0 the `<header>` tags showed up as
+text and the block was split into paragraphs. Write any Textile you need outside the
+block, or put it on one line.
+[Source: engine `docs/spec/SPEC-config.md` §2a, `tests/unit.textile.test.mjs`]
+
 ## RSS feed embeds (`.rss`)
 
 The same top/middle/bottom positioning applies to `.rss` files — an embedded feed

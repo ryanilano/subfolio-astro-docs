@@ -34,6 +34,10 @@ export default defineConfig({
         },
         { label: 'Changes & Improvements', slug: 'docs/changes' },
         {
+          label: 'Releases',
+          items: [{ label: '1.0.0', slug: 'docs/releases/v1-0-0' }],
+        },
+        {
           label: 'The Port Journey',
           items: [
             { label: 'Overview', slug: 'docs/journey' },
