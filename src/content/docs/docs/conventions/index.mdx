@@ -3,10 +3,22 @@ title: Conventions Reference
 description: How Subfolio-Astro reads plain file and folder names as structure — the full naming-convention reference.
 ---
 
+import { Image } from 'astro:assets';
+import wide from '../../../../assets/folder-is-website.png';
+import tall from '../../../../assets/folder-is-website-phone.png';
+
 Subfolio-Astro has no CMS and no database. Every behavior — embedded text, popups, feature
 cards, slideshows, access rules, thumbnails — is triggered entirely by how you **name**
 your files and folders. This reference covers every convention, each with the real
 source files, what they contain, and what the loader does with them.
+
+<picture>
+  <source media="(max-width: 40.5rem)" srcset={tall.src} width={tall.width} height={tall.height} />
+  <Image
+    src={wide}
+    alt="A folder and the page it makes side by side, with what each name does. Below: Free and open source, AGPL-3.0-or-later. Free hosting, on the free plans of GitHub Pages or Cloudflare Pages. Serverless, plain static files, no server to run."
+  />
+</picture>
 
 - **[Position Embeds](/subfolio-astro-docs/docs/conventions/embeds/)** — `-t-`/`-m-`/`-b-` inline text, images, and RSS feeds
 - **[Enhancers](/subfolio-astro-docs/docs/conventions/enhancers/)** — `.link` / `.pop` / `.cut` / `.ftr`
